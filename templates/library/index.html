@@ -1,0 +1,23 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="row row-cols-1 row-cols-md-2 g-3">
+  {% for t in templates %}
+  <div class="col">
+    <a class="text-decoration-none" href="{{ url_for('library.detail', template_id=t.id) }}">
+      <div class="card h-100 shadow-sm hover-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="card-title mb-1">{{ t.title }}</h5>
+            <span class="badge text-bg-light">#{{ t.key }}</span>
+          </div>
+          <p class="text-muted small mb-0">{{ t.description or '&nbsp;' }}</p>
+        </div>
+      </div>
+    </a>
+  </div>
+  {% endfor %}
+  {% if not templates %}
+  <div class="col"><div class="alert alert-info">No templates yet. Click <b>New Template</b> to add one.</div></div>
+  {% endif %}
+</div>
+{% endblock %}

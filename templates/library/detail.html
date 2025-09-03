@@ -1,0 +1,43 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div><h3 class="mb-0">{{ t.title }}</h3><div class="text-muted small">Key: {{ t.key }}</div></div>
+  <form method="post" action="{{ url_for('library.delete_template', template_id=t.id) }}" onsubmit="return confirm('Delete entire template?');">
+    <button class="btn btn-outline-danger btn-sm">Delete Template</button>
+  </form>
+</div>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6 class="text-muted">Latest Version</h6>
+      {% if current %}
+        <div class="small text-muted mb-2">v{{ current.version }} · {{ current.status }} · {{ current.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        <pre class="bg-light p-3 rounded" style="white-space: pre-wrap">{{ current.body }}</pre>
+      {% else %}<div class="alert alert-secondary">No versions yet.</div>{% endif %}
+    </div></div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6 class="text-muted">Version History</h6>
+      <ul class="list-group list-group-flush">
+        {% for v in versions %}
+        <li class="list-group-item">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>v{{ v.version }} · {{ v.status }} <span class="text-muted small">{{ v.created_at.strftime('%Y-%m-%d %H:%M') }}</span></div>
+            <form method="post" action="{{ url_for('library.delete_template_version', template_id=t.id, version=v.version) }}" onsubmit="return confirm('Delete version v{{ v.version }}?');">
+              <button class="btn btn-outline-danger btn-sm">Delete</button>
+            </form>
+          </div>
+          {% if v.examples %}<div class="mt-2"><div class="small text-muted">Examples:</div><pre class="bg-light p-2 rounded" style="white-space: pre-wrap">{{ v.examples | tojson(indent=2) }}</pre></div>{% endif %}
+        </li>
+        {% endfor %}
+        {% if not versions %}<li class="list-group-item">No versions.</li>{% endif %}
+      </ul>
+    </div></div>
+    <div class="card shadow-sm mt-3"><div class="card-body">
+      <h6 class="text-muted">Create New Version</h6>
+      <form method="get" action="{{ url_for('library.edit', template_id=t.id) }}"><button class="btn btn-primary btn-sm">Open Editor</button></form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

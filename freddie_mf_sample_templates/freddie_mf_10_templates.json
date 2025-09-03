@@ -1,0 +1,236 @@
+[
+  {
+    "key": "mf.uw.extract_loan_terms",
+    "title": "Extract Loan Terms from Deal Documents",
+    "description": "Extract loan amount, interest rate, term, amortization, and LTV from deal text into structured JSON.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "deal_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are an experienced Multifamily Underwriter.\nGiven the loan deal document text, extract the following fields:\n- Loan Amount (USD)\n- Interest Rate (%)\n- Term (years)\n- Amortization (years)\n- LTV (%)\n\nConstraints:\n- If a value is not found, return \"N/A\".\n- Return results in structured JSON with keys exactly as specified.\n\nInput: {{ deal_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "deal_text": "The loan amount is $45,000,000 with an interest rate of 6.25%. The term is 10 years with 30-year amortization. LTV is 72%."
+        },
+        "notes": "All fields present"
+      }
+    ]
+  },
+  {
+    "key": "mf.asset.compare_t12_budget",
+    "title": "Compare Operating Statements (T12 vs Budget)",
+    "description": "Align T12 with Budget, compute variances, and highlight largest unfavorable variances.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "t12_text": {
+          "type": "string"
+        },
+        "budget_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are a financial analyst.\nCompare the Trailing 12-month (T12) operating statement with the Pro Forma Budget.\n\nSteps:\n1. Align income and expense categories.\n2. Compute variance (absolute + percentage).\n3. Identify top 3 largest unfavorable variances.\n4. Suggest possible explanations.\n\nOutput:\nReturn a Markdown table with columns: Category | T12 | Budget | Variance $ | Variance %.\n\nInput:\nT12 = {{ t12_text }}\nBudget = {{ budget_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "t12_text": "Gross Rent: 5,000,000; Repairs: 500,000; Utilities: 200,000",
+          "budget_text": "Gross Rent: 5,200,000; Repairs: 450,000; Utilities: 250,000"
+        },
+        "notes": "Variance table expected"
+      }
+    ]
+  },
+  {
+    "key": "mf.uw.extract_rent_roll",
+    "title": "Extract Rent Roll from Excel-like Text",
+    "description": "Normalize rent roll into Unit, Beds, Baths, Sq_Ft, Rent, Status as CSV.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "rent_roll_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are a rent roll processor.\nFrom the rent roll text, normalize into columns: Unit, Beds, Baths, Sq_Ft, Rent, Status.\n\nRules:\n- Infer missing status if rent = 0 (vacant).\n- Output as a CSV table.\n\nInput: {{ rent_roll_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "rent_roll_text": "Unit 101: 2BR, 1BA, 900 SF, $1200 Occupied\nUnit 102: 1BR, 1BA, 700 SF, $0"
+        },
+        "notes": "Mark Unit 102 as Vacant"
+      }
+    ]
+  },
+  {
+    "key": "mf.risk.summarize_appraisal",
+    "title": "Summarize Appraisal Risk Factors",
+    "description": "Summarize appraisal risks: market, property, tenant/occupancy in bullets under 120 words.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "appraisal_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are a Risk Officer.\nSummarize appraisal risk factors in 3 sections:\n1. Market Risks\n2. Property Risks\n3. Tenant/Occupancy Risks\n\nConstraints:\n- Use bullet points.\n- Maximum 120 words.\n\nInput: {{ appraisal_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "appraisal_text": "Property is in a declining submarket with oversupply. Occupancy has dropped to 85% with rising concessions."
+        },
+        "notes": "Three sections, bullets"
+      }
+    ]
+  },
+  {
+    "key": "mf.exec.loan_summary",
+    "title": "Generate Executive Summary of Loan Package",
+    "description": "Two concise executive paragraphs covering purpose, borrower, collateral, key metrics.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "loan_package_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are preparing an executive loan summary.\nFrom the input text, produce a professional 2-paragraph summary covering:\n- Loan purpose\n- Borrower details\n- Collateral highlights\n- Key metrics (LTV, DSCR, loan amount)\n\nTone: executive, concise.\nOutput format: paragraphs only.\n\nInput: {{ loan_package_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "loan_package_text": "Borrower ABC seeks $50M to refinance a 400-unit property in Dallas. LTV is 70%, DSCR 1.35x..."
+        },
+        "notes": "Two paragraphs"
+      }
+    ]
+  },
+  {
+    "key": "mf.uw.extract_dscr",
+    "title": "Extract DSCR Calculations",
+    "description": "Extract NOI and Debt Service and compute DSCR = NOI / Debt Service.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "loan_underwriting_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are a DSCR calculator.\nFrom the input, extract: Net Operating Income (NOI), Annual Debt Service, DSCR.\n\nFormula:\nDSCR = NOI / Annual Debt Service\n\nOutput as JSON with keys: NOI, DebtService, DSCR.\n\nInput: {{ loan_underwriting_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "loan_underwriting_text": "NOI is $6,500,000. Annual Debt Service is $5,000,000."
+        },
+        "notes": "DSCR 1.3x"
+      }
+    ]
+  },
+  {
+    "key": "mf.valuation.compare_values",
+    "title": "Compare Appraised Value vs Broker Opinion of Value",
+    "description": "Extract AV and BOV, compute % gap, flag if >10%, and provide commentary.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "valuation_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are a valuation analyst.\nCompare Appraised Value (AV) vs Broker Opinion of Value (BOV).\n\nSteps:\n1. Extract AV and BOV from text.\n2. Compute difference and percentage gap.\n3. Assess if gap > 10%.\n4. Provide commentary in plain English.\n\nOutput: JSON { \"AppraisedValue\": ..., \"BOV\": ..., \"Gap%\": ..., \"Comment\": ... }\n\nInput: {{ valuation_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "valuation_text": "Appraised Value: $100,000,000. BOV: $115,000,000."
+        },
+        "notes": "15% gap"
+      }
+    ]
+  },
+  {
+    "key": "mf.asset.summarize_financials",
+    "title": "Summarize Property Financial Statement",
+    "description": "Compute Revenue, Expenses, NOI, and NOI Margin (%). Output Markdown table.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "financials_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are a portfolio analyst.\nSummarize property financials into:\n- Total Revenue\n- Total Expenses\n- Net Operating Income (NOI)\n- NOI Margin (%)\n\nConstraints:\n- Normalize currency to USD.\n- Round % to one decimal place.\n\nOutput: Markdown table.\n\nInput: {{ financials_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "financials_text": "Total Revenue: $12,000,000; Expenses: $4,800,000"
+        },
+        "notes": "NOI 7.2M; Margin 60%"
+      }
+    ]
+  },
+  {
+    "key": "mf.ic.memo_generator",
+    "title": "Generate Investment Committee Memo",
+    "description": "Produce a 4-section memo: Overview, Strengths, Risks, Recommendation (<=300 words).",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "deal_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are drafting an Investment Committee Memo.\nStructure must include:\n1. Deal Overview\n2. Key Strengths\n3. Key Risks\n4. Recommendation\n\nTone: professional, neutral.\nLength: max 300 words.\n\nInput: {{ deal_notes }}\n",
+    "examples": [
+      {
+        "variables": {
+          "deal_notes": "Borrower seeks $75M acquisition loan for 300 units in Austin..."
+        },
+        "notes": "Short memo"
+      }
+    ]
+  },
+  {
+    "key": "mf.asset.t12_prior_compare",
+    "title": "Extract T12 vs Prior Year Comparison",
+    "description": "Extract Revenue, Expenses, NOI; compute YoY % change and overall trend.",
+    "status": "published",
+    "variables_schema": {
+      "type": "object",
+      "properties": {
+        "financial_history_text": {
+          "type": "string"
+        }
+      }
+    },
+    "body": "You are analyzing operating performance trends.\nCompare T12 results vs Prior Year:\n- Extract Revenue, Expenses, NOI.\n- Compute YoY % change.\n- Highlight whether performance improved or declined.\n\nOutput: JSON { \"RevenueChange%\":..., \"ExpenseChange%\":..., \"NOIChange%\":..., \"Trend\":... }\n\nInput: {{ financial_history_text }}\n",
+    "examples": [
+      {
+        "variables": {
+          "financial_history_text": "T12 Revenue 14,000,000 vs Prior Year 13,000,000; T12 Expenses 6,000,000 vs Prior Year 5,500,000; NOI accordingly."
+        },
+        "notes": "Compute YoY and trend"
+      }
+    ]
+  }
+]

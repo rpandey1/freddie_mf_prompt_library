@@ -1,0 +1,25 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3 class="mb-3">New Template</h3>
+<div class="row g-3">
+  <div class="col-lg-7">
+    <form method="post" action="{{ url_for('library.create_new_template') }}">
+      <div class="mb-3"><label class="form-label">Key</label><input class="form-control" name="key" placeholder="mf.domain.action_name" required></div>
+      <div class="mb-3"><label class="form-label">Title</label><input class="form-control" name="title" value="{{ pre_title or '' }}" required></div>
+      <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" name="description" rows="2"></textarea></div>
+      <div class="mb-3"><label class="form-label">Body</label><textarea class="form-control" name="body" rows="10" required>{{ pre_body or '' }}</textarea></div>
+      <div class="mb-3"><label class="form-label">Variables Schema (JSON)</label><textarea class="form-control" name="variables_schema" rows="6">{{ pre_schema or '{}' }}</textarea></div>
+      <button class="btn btn-primary">Create</button>
+    </form>
+  </div>
+  <div class="col-lg-5">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6 class="text-muted">Generate with AI</h6>
+      <form method="post" action="{{ url_for('library.generate_from_ai') }}">
+        <div class="mb-2"><textarea class="form-control" name="brief" rows="4" placeholder="Describe the template (e.g., Extract T12 income/expense from PDF tables and normalize)">{{ brief or '' }}</textarea></div>
+        <button class="btn btn-outline-primary btn-sm">Generate Suggestion</button>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

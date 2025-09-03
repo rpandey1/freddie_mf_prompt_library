@@ -1,0 +1,11 @@
+{% extends 'layout.html' %}
+{% block content %}
+<h3 class="mb-3">New Version — {{ t.title }}</h3>
+<form method="post" action="{{ url_for('library.save_version', template_id=t.id) }}">
+  <div class="mb-3"><label class="form-label">Body</label><textarea class="form-control" name="body" rows="10">{{ (latest.body if latest else '') }}</textarea></div>
+  <div class="mb-3"><label class="form-label">Variables Schema (JSON)</label><textarea class="form-control" name="variables_schema" rows="6">{{ (latest.variables_schema if latest and latest.variables_schema else '{}') }}</textarea></div>
+  <div class="mb-3"><label class="form-label">Status</label><select class="form-select" name="status"><option value="draft">draft</option><option value="published" selected>published</option><option value="archived">archived</option></select></div>
+  <button class="btn btn-primary">Save New Version</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('library.detail', template_id=t.id) }}">Cancel</a>
+</form>
+{% endblock %}
